@@ -4,6 +4,10 @@ import requests
 import sqlite3
 import datetime
 import os
+from dotenv import load_dotenv
+
+# Loading the environmental variables
+load_dotenv()
 
 app = Flask(__name__)
 
