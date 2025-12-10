@@ -12,7 +12,7 @@ load_dotenv()
 app = Flask(__name__)
 
 DB_PATH = "leaderboard.db"
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 
 EAST_AFRICAN_COUNTRIES = [
     "Kenya", "Uganda", "Tanzania", "Rwanda", "Burundi", "South Sudan",
