@@ -11,3 +11,6 @@ wheels/
 
 # Database
 leaderboard.db
+
+# Environmental variables
+.env
