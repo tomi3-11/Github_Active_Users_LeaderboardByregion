@@ -100,17 +100,11 @@ def update_leaderboard():
     conn.close()
     print("[INFO] Leaderboard Updated.")
 
-# -----------------------------
-# Scheduler (daily update)
-# -----------------------------
 
-scheduler = BackgroundScheduler()
-scheduler.add_job(update_leaderboard, "interval", hours=24)
-scheduler.start()
+# scheduler = BackgroundScheduler()
+# scheduler.add_job(update_leaderboard, "interval", hours=24)
+# scheduler.start()
 
-# -----------------------------
-# Flask Routes
-# -----------------------------
 
 @app.route("/leaderboard")
 def leaderboard():
