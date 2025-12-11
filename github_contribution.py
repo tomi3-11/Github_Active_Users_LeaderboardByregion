@@ -73,27 +73,27 @@ def get_users(country):
         # Getting the total number of users
         # print(data)
         # print(items)
-        with open('debug.json', 'w') as file:
-            json.dump(items, file, indent=4)
-        print("Debug created successfully!")
-        break
+        # with open('debug.json', 'w') as file:
+        #     json.dump(items, file, indent=4)
+        # print("Debug created successfully!")
         
     #     if "items" not in users:
     #         break
         
     #     users.extend(response['items'])
         
-    #     if len(response['items']) < 100:
-    #         break
+        # if len(items) < 100:
+        #     break
         
-    #     pages += 1
-    #     time.sleep(1)
+        # pages += 1
+        # time.sleep(1)
+        break
         
     # return users
     return items
 
 def all_users():
-    details = get_users('Kenya')
+    details = get_users('Uganda')
     
     length = len(details)
     
