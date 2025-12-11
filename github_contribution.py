@@ -62,18 +62,16 @@ def write_to_file(data):
 def get_users(country):
     users = []
     pages = 1
+    max_results = 1000
+    per_page = 100
     
     while True:
-        url = f"https://api.github.com/search/users?q=location:'{country}'&per_page=100&page={pages}"
+        url = f"https://api.github.com/search/users?q=location:'{country}'&per_page={per_page}&page={pages}"
         response = requests.get(url, headers=headers)
         
         data = response.json()
-        # print(data)
         
         all_items = data['items']
-        # Getting the total number of users
-        # print(data)
-        # print(items)
         if all_items == []:
             print("finished")
             break
@@ -81,27 +79,25 @@ def get_users(country):
         with open('debug.json', 'a') as file:
             json.dump(all_items, file, indent=4)
         print("Debug created successfully!")
-        # break
-        
-        
-    #     if "items" not in users:
-    #         break
         
         users.extend(all_items)
         
-        # if len(items) < 100:
-        #     break
+        if len(users) >= max_results:
+            users = users[:max_results]
+            break
+        
+        if len(all_items) < per_page:
+            break
         
         pages += 1
         time.sleep(1)
-        # break
         
     return users
-    # return all_items
 
 def all_users():
     # details = get_users('juba')
-    details = get_users('Kenya')
+    # country = ['juba', 'yei', 'wau']
+    details = get_users('juba')
     
     length = len(details)
     
