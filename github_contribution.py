@@ -13,22 +13,15 @@ headers = {"Authorization": f"Bearer {TOKEN}"}
 filename = 'github.json'
 
 def main():
-    all_user_contribution()
     # gitHub_contribution('tomi3-11')
     # users = get_users('Kenya')
     # print(users)
     # for user in users[:10]:
     #     print(user)
     all_users()
+    all_user_contribution()
     
     
-def all_user_contribution():
-    # Load contents from the file
-    with open('users.txt', 'r') as file:
-        data = file.readlines()
-        
-        for user in data:
-            print(f"{user}\n")
         
 
 
@@ -119,7 +112,18 @@ def all_users():
             # json.dump(user, file, indent=4)
             file.write(f"{user}\n")
     print("Debug created successfully!")
-    
+
+
+def all_user_contribution():
+    # Load contents from the file
+    with open('users.txt', 'r') as file:
+        data = file.readlines()
+    # print(data)
+        
+    for user in data:
+        gitHub_contribution(user)
+        # print(user)
+    print("All users Logged!")
 
 
 if __name__ == "__main__":
