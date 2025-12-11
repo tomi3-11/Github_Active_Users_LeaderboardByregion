@@ -11,6 +11,9 @@ wheels/
 
 # Database
 leaderboard.db
+*.json
+*.txt
 
 # Environmental variables
 .env
+
