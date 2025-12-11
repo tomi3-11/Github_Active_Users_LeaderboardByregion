@@ -8,9 +8,11 @@ import time
 load_dotenv()
 
 TOKEN = os.environ.get('GITHUB_TOKEN')
-headers = {"Authorization": f"Bearer {TOKEN}"}
+headers = {"Authorization": f"Bearer {TOKEN}", "Accepts": "application/json", "User-Agent": "MyApp/1.0"}
 
 filename = 'github.json'
+
+session = requests.Session()
 
 def main():
     # gitHub_contribution('tomi3-11')
@@ -49,16 +51,19 @@ def gitHub_contribution(username):
     """
     
     variables = {"username": username}
+    try:
 
-    response = requests.post(url, json={'query': query, 'variables': variables}, headers=headers)
-    data = response.json()
+        response = requests.post(url, json={'query': query, 'variables': variables}, headers=headers)
+        data = response.json()
+    except requests.exceptions.ConnectionError as e:
+        print("Connection error:", e)
     
     write_to_file(data)
 
     # print(data)
     
 def write_to_file(data):
-    with open(filename, 'w') as file_obj:
+    with open(filename, 'a') as file_obj:
         json.dump(data, file_obj, indent=4)
     print("Saved to json successfully!!")
     
@@ -117,11 +122,14 @@ def all_users():
 def all_user_contribution():
     # Load contents from the file
     with open('users.txt', 'r') as file:
-        data = file.readlines()
+        # data = file.readlines()
+        data = [line.strip() for line in file if line.strip()]
     # print(data)
         
-    for user in data:
+    for i, user in enumerate(data, start=1):
+        print(f"Processing user {i}/{len(data)}: {user.strip()}")
         gitHub_contribution(user)
+        time.sleep(1.5)
         # print(user)
     print("All users Logged!")
 
